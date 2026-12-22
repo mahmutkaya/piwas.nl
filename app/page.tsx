@@ -2,6 +2,16 @@ import Link from "next/link";
 import { OnionScene } from "@/components/site/onion-scene";
 import { ArrowUpRight, ArrowDown, Globe2, Layers3, MousePointer2 } from "lucide-react";
 
+const diskSonar = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "DiskSonar",
+  url: "https://disksonar.com/",
+  applicationCategory: "UtilitiesApplication",
+  publisher: { "@id": "https://piwas.nl/#organization" },
+  description: "Free browser-based file recovery from backups and saved disk images. Files stay on your device.",
+};
+
 export default function Home() {
   return (
     <main id="main">
@@ -95,6 +105,16 @@ export default function Home() {
             </div>
             <p className="product-description">Find, register and manage your domains. A straightforward starting point for people and the things they’re building.</p>
           </Link>
+          <a className="product-card recovery-card" href={diskSonar.url}>
+            <img src="/disksonar.svg" width="56" height="56" alt="" />
+            <div>
+              <h3>DiskSonar</h3>
+              <p>Free file recovery in your browser.</p>
+            </div>
+            <p className="product-description">Find photos and documents in backups and saved disk images, or repair damaged files. Your files stay on your device.</p>
+            <span className="circle-link"><ArrowUpRight size={24} aria-hidden="true" /></span>
+          </a>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(diskSonar).replace(/</g, "\\u003c") }} />
         </div>
       </section>
 

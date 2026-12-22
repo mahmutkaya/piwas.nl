@@ -137,6 +137,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .circle-link { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; transition: background 0.2s; }
 .product-card:hover .circle-link { background: var(--yellow); border-color: var(--yellow); }
 .product-description { font-size: 0.94rem; line-height: 1.75; margin-top: 14px; max-width: 490px; color: #536057; }
+.recovery-card { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1.3fr auto; align-items: center; gap: 24px; padding: 32px 0; border-block: 1px solid var(--line); }
+.recovery-card h3 { margin-bottom: 7px; }
+.recovery-card .product-description { margin-top: 0; }
+@media (max-width: 800px) {
+  .recovery-card { grid-template-columns: 1fr auto; gap: 16px; }
+  .recovery-card .circle-link { grid-area: 1 / 2; }
+  .recovery-card > div, .recovery-card .product-description { grid-column: 1 / -1; }
+}
+
 
 /* services */
 .services-section { background: #ecede4; }

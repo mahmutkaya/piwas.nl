@@ -1,3 +1,4 @@
+import { company } from "@/lib/content/company";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import Link from "next/link";
@@ -13,13 +14,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Piwas — Good software. Human roots.", template: "%s · Piwas" },
   description:
-    "An independent software studio in the Netherlands. Thoughtful websites, custom software and SaaS products, including Domainio and SofraPiwas.",
+    "An independent software studio in the Netherlands. Thoughtful websites, custom software and SaaS products, including DiskSonar, Domainio and SofraPiwas.",
   icons: { icon: "/favicon.svg", apple: "/onion-mark.svg" },
   twitter: {
     card: "summary_large_image",
     title: "Piwas — Good software. Human roots.",
     description:
-      "An independent software studio in the Netherlands. Websites, custom software and SaaS products, including Domainio and SofraPiwas.",
+      "An independent software studio in the Netherlands. Websites, custom software and SaaS products, including DiskSonar, Domainio and SofraPiwas.",
     images: ["/images/onion-studio.webp"],
   },
   openGraph: {
@@ -34,17 +35,18 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: "Piwas",
   url: siteUrl,
   logo: `${siteUrl}/onion-mark.svg`,
-  email: "domainio@piwas.nl",
-  telephone: "+31686433636",
+  email: company.email,
+  telephone: company.phoneHref,
   founder: { "@type": "Person", name: "Mahmut Kaya" },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Aulentistraat 159",
-    postalCode: "2132 HG",
-    addressLocality: "Hoofddorp",
+    streetAddress: company.street,
+    postalCode: company.postalCode,
+    addressLocality: company.city,
     addressCountry: "NL",
   },
   sameAs: ["https://sofrapiwas.com", "https://domainio.nl"],
